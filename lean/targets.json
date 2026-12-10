@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-103305-BD2F-hanna-a163921-self-substitution-integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Under the stated assumption on $F_L$, prove or disprove that the equation\n$$\nG(x)=\\exp\\!\\left(\\sum_{n\\ge1}G(L(n)x)^n\\frac{x^n}{n}\\right).\n$$\nhas a solution $G\\in\\mathbb Q[[x]]$ and every such solution belongs to $\\mathbb Z[[x]]$.",
+          "title": "Hanna’s self-substitution integrality conjecture (OEIS A163921)",
+          "value": "The conjecture asks whether integer coefficients of one formal exponential guarantee integer coefficients for a generating function defined by nonlinear self-substitution. The defining series of A163921 takes $L(n)=\\sigma(n)$, the sum of the positive divisors of $n$."
+        },
+        "zh": {
+          "statement": "在上述 $F_L$ 的假设下，证明或否证下列断言。方程\n$$\nG(x)=\\exp\\!\\left(\\sum_{n\\ge1}G(L(n)x)^n\\frac{x^n}{n}\\right).\n$$\n存在解 $G\\in\\mathbb Q[[x]]$，且每个这样的解都属于 $\\mathbb Z[[x]]$。",
+          "title": "Hanna 的自代入整性猜想（OEIS A163921）",
+          "value": "这条猜想问的是，一个形式指数级数具有整数系数时，由非线性自代入方程确定的生成函数是否也具有整数系数。A163921 的生成函数取 $L(n)=\\sigma(n)$，即 $n$ 的正约数之和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Internal revision #2 (30 March 2012), the first three %C lines, from “Conjecture: if F(x)” through “is also an integer series.”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna states the general conjecture in OEIS A163921. The pinned TrureTuring result proves the full conditional assertion.",
+        "revision": "7367bb0ccf6858323f5d95db2b7455527508fe7c",
+        "sha256": "3f95233e6f6ccbac684e6f9597d531fbccf3634068e67365081f93b750150cfd"
+      },
+      "state": "preparing",
+      "target_digest": "452696980c4b4ae5417adbb5853ef9dc3ddb1ee14f871560e29c41b1c956369a"
+    }
+  }
 }
