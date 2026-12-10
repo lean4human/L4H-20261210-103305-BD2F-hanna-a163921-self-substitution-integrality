@@ -24,6 +24,30 @@
           "value": "这条猜想问的是，一个形式指数级数具有整数系数时，由非线性自代入方程确定的生成函数是否也具有整数系数。A163921 的生成函数取 $L(n)=\\sigma(n)$，即 $n$ 的正约数之和。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum in degree zero is empty, and every denominator in other degrees is a nonzero rational. Both exponential inputs have constant coefficient zero. The constant term of F and of every solution G is one. The coefficient predicate includes degree zero.",
+        "correspondence": {
+          "conclusion": "The consequent asserts existence of a rational formal solution of the self-substitution equation and integer coefficients for every rational formal solution of that same equation.",
+          "correspondence": "Substituting the two finite coefficient sums into the rational exponential realizes the two displayed formulas. The phrase “the g.f. that satisfies” is made explicit by existence and integrality for all solutions. The pinned upstream existence statement gives a unique rational solution for every L.",
+          "definitions": "The logarithmic sum in degree N takes the coefficient of degree N minus n from its nth series, divided by n, over 1 ≤ n ≤ N. Constant series C (L n) give the input exponent, and rescaled nth powers give the fixed-point exponent.",
+          "hypotheses": "For an arbitrary rational sequence L, the sole antecedent is that every coefficient of its ordinary formal exponential lies in the canonical image of the integers in the rationals.",
+          "reviewer": "site-review-Cn2JK3ZFq6bIH4RMP3xHM5wXgG166YyAG7YenNmGrFQ",
+          "scope": "The target is the general forward conjecture in the first three Comments lines. The divisor-sum input in the Name line and the A157675 example in the fourth Comments line illustrate particular choices of L. The converse and coefficient growth occur in the TrureTuring archive as follow-up directions.",
+          "source_statement": "The first three Comments lines of OEIS A163921 internal revision 2 say that if the ordinary series F obtained by a formal exponential is integral, then the generating function G satisfying the stated nonlinear equation is integral."
+        },
+        "dependencies": "The frozen target imports Mathlib for ordinary rational power series, formal exponential substitution, rescaling, coefficients, and finite sums. TrureTuring is the later proof source. The fixed Solution.lean uses its result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "The mathematical sequence is indexed by positive integers with rational values. Lean uses a total map from natural numbers to rationals. Its value at zero is unused. Both series lie in the ordinary formal power series ring over the rationals.",
+        "evidence": {
+          "audit_sha256": "48030555f422536bc6fa9f69a7336a42806a055e8f7d9595fdac3af6f3d18179",
+          "owner_pull_request": 1,
+          "proposal_sha256": "71f983f559db35f8e142bc51df8fbbcddf42c5ab03d41578adb8f59a23cd238f"
+        },
+        "nonvacuity": "The zero sequence gives F equal to one, an integral input. The pinned existence and uniqueness declaration applies to every rational sequence. For comparison with the hypothesis, the input with L(2) equal to one and all other entries zero has coefficient one half in degree two of F.",
+        "preparer": "site-publication-7367bb0ccf6858323f5d95db2b7455527508fe7c",
+        "reviewer": "site-review-Cn2JK3ZFq6bIH4RMP3xHM5wXgG166YyAG7YenNmGrFQ",
+        "source_sha256": "3f95233e6f6ccbac684e6f9597d531fbccf3634068e67365081f93b750150cfd",
+        "target_digest": "452696980c4b4ae5417adbb5853ef9dc3ddb1ee14f871560e29c41b1c956369a"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "7367bb0ccf6858323f5d95db2b7455527508fe7c",
         "sha256": "3f95233e6f6ccbac684e6f9597d531fbccf3634068e67365081f93b750150cfd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "452696980c4b4ae5417adbb5853ef9dc3ddb1ee14f871560e29c41b1c956369a"
     }
   }
