@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finset.Icc 1 N excludes n equals zero for every output degree N. Assigning any rational to L(0) leaves both formulas unchanged.",
+      "clause": "rational-sequence-domain",
+      "conclusion": "For every L meeting that antecedent, the conclusion gives both a rational fixed point and coefficient integrality for every rational fixed point.",
+      "definitions": "The displayed sequence starts at n equals one. The Lean map from natural numbers to rationals represents every such sequence by adjoining one unused entry.",
+      "dependencies": "The sequence uses natural number indexing and rational scalars, and the Mathlib power series definitions use the same scalar type throughout.",
+      "hypotheses": "The type of L fixes its rational codomain. The separate antecedent of the implication is coefficient integrality of the associated exponential input.",
+      "nonvacuity": "The all-zero rational sequence is among the quantified inputs and its exponential input is the integral constant series one.",
+      "quantifiers": "The English phrase “any sequence of rational numbers” and the Chinese phrase “任意有理数列” bind L universally before the implication.",
+      "scope_and_credit": "Rational L is the ordinary formal setting recorded in the TrureTuring dossier for Hanna’s general A163921 comment. The divisor-sum example is a single instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The logarithm has coefficient zero in degree zero, so composition with the formal exponential has constant term one. Positive n makes each division defined over the rationals.",
+      "clause": "formal-exponential-input",
+      "conclusion": "PowerSeries.exp substituted with this logarithmic sum gives the series F_L in the displayed assumption and the operand of the Lean integrality hypothesis.",
+      "definitions": "For the constant series C (L n), only its constant coefficient can contribute to the coefficient of degree N minus n. For positive N the contribution is L(N) divided by N, giving the displayed formal exponent.",
+      "dependencies": "The implementation uses Mathlib’s coefficient constructor, constant series, finite interval sums and formal exponential substitution over the rationals.",
+      "hypotheses": "A rational sequence suffices to define this exponent. Integrality is imposed on its formal exponential F in the next clause.",
+      "nonvacuity": "Taking every value of L to be one yields the geometric series as F, so the exponent definition permits a nonconstant integral example.",
+      "quantifiers": "For each fixed output degree N, the logarithm takes a sum over positive indices n up to N. The original infinite sum is interpreted coefficientwise.",
+      "scope_and_credit": "The formula represents the first Comments line of A163921 revision 2 for arbitrary input. The Name line separately describes the divisor-sum instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient test includes degree zero, where F has value one. It also tests every positive degree with its own integer witness.",
+      "clause": "input-integrality-hypothesis",
+      "conclusion": "An integral input activates both conjuncts on the right of the implication. Supplying a fixed point is an obligation of the consequent.",
+      "definitions": "The predicate hannaSelfSubstitutionIntegral unfolds to the exact coefficient equation coeff n f = (z : ℚ) with an integer z for every n.",
+      "dependencies": "Mathlib’s integer cast into the rationals and ordinary coefficient extraction implement the same embedding described in both languages.",
+      "hypotheses": "The predicate is applied to the exponential of the constant-series logarithmic sum. Its placement to the left of the outer implication matches Hanna’s “if”.",
+      "nonvacuity": "For the zero sequence F has coefficients one at degree zero and zero thereafter. If L is one at index two and zero elsewhere, the degree-two coefficient is one half, so the hypothesis excludes that input.",
+      "quantifiers": "For each coefficient index of F, including degree zero, there must exist an integer witness for that coefficient after casting to the rationals.",
+      "scope_and_credit": "The integer input condition is explicit in Hanna’s first Comments line. The upstream claim retains the same forward antecedent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the exponent sum is empty, forcing G(0) to be one in any solution. In positive degree N the terms depend on coefficients of G through degree N minus one.",
+      "clause": "self-substitution-equation",
+      "conclusion": "This equality is the solution predicate for both the existential witness and the universal quantifier in the frozen conclusion.",
+      "definitions": "The expression rescale (L n) G ^ n takes the nth power of the series obtained by replacing x with L(n)x. The logarithmic coefficient sum inserts the factor x^n divided by n, and substitution into exp forms the right-hand side.",
+      "dependencies": "PowerSeries.rescale, powers and PowerSeries.subst are the Mathlib operations used in the frozen target. The fixed upstream SolvesHanna uses the same operations.",
+      "hypotheses": "The relation hannaSelfSubstitutionSolves uses equality of ordinary rational formal power series. Input integrality appears in the enclosing implication.",
+      "nonvacuity": "For the zero sequence, a series with all coefficients one satisfies the relation because every rescaled series is the constant one and the right-hand side is geometric.",
+      "quantifiers": "The equation is formed for an arbitrary rational series G and for each input L. Its exponent sums over n at least one, and equality holds in every degree.",
+      "scope_and_credit": "The right-hand side follows the third A163921 Comments line, with the nth power applied to G at L(n)x and with positive index n in the denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation fixes the constant term at one. The positive degrees are well ordered, with each right-hand coefficient determined by lower degrees of G.",
+      "clause": "existence-of-rational-solution",
+      "conclusion": "The existential gives a solution of the equation and ensures the next conjunct expresses integrality of an inhabited class of solutions.",
+      "definitions": "The witness must satisfy hannaSelfSubstitutionSolves L G, the literal formal equation from the original third Comments line.",
+      "dependencies": "The frozen proposition encodes this obligation with an existential over the rational PowerSeries type. The pinned proof supplies existence via exists_unique_solves.",
+      "hypotheses": "The frozen statement places existence under the input integrality condition. Upstream exists_unique_solves states rational existence and uniqueness for every input.",
+      "nonvacuity": "For every rational L, the pinned upstream declaration at lines 122–127 gives a rational solution, including for each L satisfying the input hypothesis.",
+      "quantifiers": "Once L is fixed and the antecedent is supplied, the first conjunct binds a rational power series G existentially.",
+      "scope_and_credit": "The existence clause makes explicit Hanna’s reference to the generating function satisfying the equation. The mathematical proof attribution belongs to the pinned TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal coefficient test covers the constant term one and every positive term. The upstream unique rational solution is covered by the universal clause.",
+      "clause": "integrality-of-every-solution",
+      "conclusion": "Each such G belongs to the image of the integer formal power series in the rational formal power series. The target states the forward implication from F integrality.",
+      "definitions": "The quantified implication uses the same solution predicate as the existential. The integer-coefficient conclusion uses the same integral-series definition as the input condition.",
+      "dependencies": "The pinned result proves claim with both conjuncts. The submitted Solution.lean unfolds the local predicates and the corresponding upstream predicates before applying result.",
+      "hypotheses": "The outer antecedent requires integral F. The inner antecedent requires that G satisfy the self-substitution equation for that same L.",
+      "nonvacuity": "The first conjunct guarantees a solution for inputs satisfying the antecedent, so the universal clause has an actual instance on those inputs.",
+      "quantifiers": "For the same arbitrary input L, the second conjunct quantifies over every rational G and over all coefficient degrees, with an integer witness in each degree.",
+      "scope_and_credit": "The conclusion expresses Hanna’s words “is also an integer series”. The proof is credited to the pinned TrureTuring theorem. The converse appears separately in the archive.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "71f983f559db35f8e142bc51df8fbbcddf42c5ab03d41578adb8f59a23cd238f",
+  "repository": "lean4human/L4H-20261210-103305-BD2F-hanna-a163921-self-substitution-integrality",
+  "reviewer_operation": "site-review-Cn2JK3ZFq6bIH4RMP3xHM5wXgG166YyAG7YenNmGrFQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the rational sequence and ordinary formal series, the positive-index logarithmic sum and input exponential, the coefficientwise integrality hypothesis, the self-substitution equation, the rational solution witness and the integrality of every solution. They account for the frozen README statement and assumptions and the entire implication in wishpool_target_prop. The first three A163921 Comments lines give the general forward claim. The Name line and the fourth Comments line give particular inputs. The pinned upstream theorem settles the same general claim.",
+  "source_digest": "3f95233e6f6ccbac684e6f9597d531fbccf3634068e67365081f93b750150cfd",
+  "target_id": "proposition"
+}
